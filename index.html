@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXORA | Online Shopping</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="logo">
+        <span>N</span> NEXORA
+    </div>
+
+    <div class="search">
+        <span>⌕</span>
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search for products, brands and more..."
+            oninput="searchProducts()"
+        >
+    </div>
+
+    <div class="header-actions">
+
+        <button onclick="openWishlist()">
+            ♡
+            <small id="wishCount">0</small>
+        </button>
+
+        <button onclick="openCart()">
+            🛒
+            <small id="cartCount">0</small>
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- ================= NAVIGATION ================= -->
+
+<nav class="navigation">
+
+    <button class="category-menu">
+        ☰ &nbsp; All Categories
+    </button>
+
+    <a href="#home">Home</a>
+    <a href="#productsSection">Shop</a>
+    <a href="#deals">Deals</a>
+    <a href="#features">Why NEXORA</a>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <span class="small-title">
+            ✦ NEW SEASON COLLECTION
+        </span>
+
+        <h1>
+            Everything you need.
+            <strong>All in one place.</strong>
+        </h1>
+
+        <p>
+            Discover premium products, amazing deals
+            and everyday essentials.
+        </p>
+
+        <button
+            class="primary-btn"
+            onclick="document.getElementById('productsSection').scrollIntoView()"
+        >
+            Shop Now →
+        </button>
+
+    </div>
+
+
+    <div class="hero-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1517336714739-489689fd1ca8?auto=format&fit=crop&w=900&q=85"
+            alt="Laptop"
+        >
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features" id="features">
+
+    <div>
+        <b>🚚</b>
+        <strong>Free Delivery</strong>
+        <small>On orders over ₹499</small>
+    </div>
+
+    <div>
+        <b>🔒</b>
+        <strong>Secure Payment</strong>
+        <small>100% secure checkout</small>
+    </div>
+
+    <div>
+        <b>↻</b>
+        <strong>7 Days Return</strong>
+        <small>Easy return policy</small>
+    </div>
+
+    <div>
+        <b>♧</b>
+        <strong>24×7 Support</strong>
+        <small>We're here to help</small>
+    </div>
+
+</section>
+
+
+<!-- ================= CATEGORIES ================= -->
+
+<section class="category-section">
+
+    <div class="section-heading">
+
+        <div>
+            <span>SHOP BY</span>
+            <h2>Category</h2>
+        </div>
+
+    </div>
+
+
+    <div class="category-cards">
+
+        <div onclick="selectCategory('Mobiles')">
+            <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=300&q=80">
+            <p>Mobiles</p>
+        </div>
+
+        <div onclick="selectCategory('Laptops')">
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=300&q=80">
+            <p>Laptops</p>
+        </div>
+
+        <div onclick="selectCategory('Audio')">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80">
+            <p>Audio</p>
+        </div>
+
+        <div onclick="selectCategory('Fashion')">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=300&q=80">
+            <p>Fashion</p>
+        </div>
+
+        <div onclick="selectCategory('Shoes')">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80">
+            <p>Shoes</p>
+        </div>
+
+        <div onclick="selectCategory('Watches')">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=300&q=80">
+            <p>Watches</p>
+        </div>
+
+        <div onclick="selectCategory('Bags')">
+            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=300&q=80">
+            <p>Bags</p>
+        </div>
+
+        <div onclick="selectCategory('Home')">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=300&q=80">
+            <p>Home</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PRODUCTS ================= -->
+
+<section
+    class="products-section"
+    id="productsSection"
+>
+
+    <div class="products-heading">
+
+        <div>
+            <span>OUR COLLECTION</span>
+            <h2>Featured Products</h2>
+        </div>
+
+        <div class="sort">
+
+            <select id="sort" onchange="sortProducts()">
+
+                <option value="default">
+                    Sort: Featured
+                </option>
+
+                <option value="low">
+                    Price: Low to High
+                </option>
+
+                <option value="high">
+                    Price: High to Low
+                </option>
+
+                <option value="rating">
+                    Highest Rated
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <div class="filters">
+
+        <button
+            class="filter active"
+            onclick="selectFilter('All',this)"
+        >
+            All
+        </button>
+
+        <button
+            class="filter"
+            onclick="selectFilter('Mobiles',this)"
+        >
+            Mobiles
+        </button>
+
+        <button
+            class="filter"
+            onclick="selectFilter('Laptops',this)"
+        >
+            Laptops
+        </button>
+
+        <button
+            class="filter"
+            onclick="selectFilter('Audio',this)"
+        >
+            Audio
+        </button>
+
+        <button
+            class="filter"
+            onclick="selectFilter('Fashion',this)"
+        >
+            Fashion
+        </button>
+
+        <button
+            class="filter"
+            onclick="selectFilter('Shoes',this)"
+        >
+            Shoes
+        </button>
+
+        <button
+            class="filter"
+            onclick="selectFilter('Watches',this)"
+        >
+            Watches
+        </button>
+
+        <button
+            class="filter"
+            onclick="selectFilter('Bags',this)"
+        >
+            Bags
+        </button>
+
+        <button
+            class="filter"
+            onclick="selectFilter('Home',this)"
+        >
+            Home
+        </button>
+
+    </div>
+
+
+    <div
+        class="products"
+        id="products"
+    ></div>
+
+
+    <div
+        class="no-products"
+        id="noProducts"
+    >
+        <h2>😕</h2>
+        <p>No products found</p>
+    </div>
+
+</section>
+
+
+<!-- ================= CART ================= -->
+
+<div
+    class="overlay"
+    id="overlay"
+    onclick="closeCart()"
+></div>
+
+
+<aside
+    class="cart-panel"
+    id="cartPanel"
+>
+
+    <div class="cart-header">
+
+        <div>
+            <span>YOUR BAG</span>
+            <h2>Shopping Cart</h2>
+        </div>
+
+        <button onclick="closeCart()">×</button>
+
+    </div>
+
+
+    <div
+        class="cart-items"
+        id="cartItems"
+    ></div>
+
+
+    <div class="cart-footer">
+
+        <div class="coupon">
+
+            <input
+                id="coupon"
+                placeholder="Enter coupon code"
+            >
+
+            <button onclick="applyCoupon()">
+                Apply
+            </button>
+
+        </div>
+
+
+        <div class="summary-row">
+
+            <span>Subtotal</span>
+
+            <b id="subtotal">
+                ₹0
+            </b>
+
+        </div>
+
+
+        <div class="summary-row">
+
+            <span>Discount</span>
+
+            <b
+                class="green"
+                id="discount"
+            >
+                - ₹0
+            </b>
+
+        </div>
+
+
+        <div class="summary-row">
+
+            <span>Delivery</span>
+
+            <b
+                class="green"
+                id="delivery"
+            >
+                FREE
+            </b>
+
+        </div>
+
+
+        <div class="total">
+
+            <span>Total Amount</span>
+
+            <strong id="cartTotal">
+                ₹0
+            </strong>
+
+        </div>
+
+
+        <button
+            class="checkout"
+            onclick="startCheckout()"
+        >
+            Proceed to Checkout →
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- ================= CHECKOUT MODAL ================= -->
+
+<div
+    class="checkout-modal"
+    id="checkoutModal"
+>
+
+    <div class="checkout-box">
+
+        <div class="checkout-top">
+
+            <div class="checkout-steps">
+
+                <span class="done">Cart</span>
+
+                <i>›</i>
+
+                <span class="active-step">
+                    Address
+                </span>
+
+                <i>›</i>
+
+                <span>Order Summary</span>
+
+                <i>›</i>
+
+                <span>Payment</span>
+
+            </div>
+
+            <button onclick="closeCheckout()">
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- ADDRESS -->
+
+        <div
+            class="checkout-page"
+            id="addressPage"
+        >
+
+            <div class="checkout-main">
+
+                <span class="small-title">
+                    DELIVERY DETAILS
+                </span>
+
+                <h2>
+                    Where should we deliver?
+                </h2>
+
+
+                <div class="form-grid">
+
+                    <div class="field">
+
+                        <label>
+                            Full Name
+                        </label>
+
+                        <input
+                            id="fullName"
+                            placeholder="Enter your name"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Mobile Number
+                        </label>
+
+                        <input
+                            id="mobile"
+                            maxlength="10"
+                            placeholder="10-digit mobile number"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            PIN Code
+                        </label>
+
+                        <input
+                            id="pincode"
+                            maxlength="6"
+                            placeholder="6-digit PIN code"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            City
+                        </label>
+
+                        <input
+                            id="city"
+                            placeholder="City"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label>
+                        House No / Building / Street
+                    </label>
+
+                    <input
+                        id="address"
+                        placeholder="Enter complete address"
+                    >
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="field">
+
+                        <label>
+                            State
+                        </label>
+
+                        <select id="state">
+
+                            <option value="">
+                                Select State
+                            </option>
+
+                            <option>
+                                Andhra Pradesh
+                            </option>
+
+                            <option>
+                                Telangana
+                            </option>
+
+                            <option>
+                                Karnataka
+                            </option>
+
+                            <option>
+                                Tamil Nadu
+                            </option>
+
+                            <option>
+                                Maharashtra
+                            </option>
+
+                            <option>
+                                Delhi
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Landmark
+                        </label>
+
+                        <input
+                            id="landmark"
+                            placeholder="Optional"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="blue-btn"
+                    onclick="saveAddress()"
+                >
+                    Deliver Here →
+                </button>
+
+            </div>
+
+
+            <div class="checkout-summary">
+
+                <h3>Order Details</h3>
+
+                <div id="addressCart"></div>
+
+                <hr>
+
+                <div class="summary-row">
+
+                    <span>Total</span>
+
+                    <b id="addressTotal">
+                        ₹0
+                    </b>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ORDER SUMMARY -->
+
+        <div
+            class="checkout-page hidden"
+            id="summaryPage"
+        >
+
+            <div class="checkout-main">
+
+                <span class="small-title">
+                    REVIEW YOUR ORDER
+                </span>
+
+                <h2>
+                    Order Summary
+                </h2>
+
+
+                <div class="address-card">
+
+                    <div>
+
+                        <b>
+                            Deliver to
+                        </b>
+
+                        <p id="savedAddress"></p>
+
+                    </div>
+
+                    <button
+                        onclick="showAddressPage()"
+                    >
+                        Change
+                    </button>
+
+                </div>
+
+
+                <h3 class="payment-title">
+                    Payment Method
+                </h3>
+
+
+                <div class="payment-options">
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="cod"
+                            checked
+                        >
+
+                        <span>
+                            💵 Cash on Delivery
+                        </span>
+
+                    </label>
+
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="upi"
+                        >
+
+                        <span>
+                            📱 UPI
+                        </span>
+
+                    </label>
+
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="card"
+                        >
+
+                        <span>
+                            💳 Credit / Debit Card
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <button
+                    class="blue-btn"
+                    onclick="placeOrder()"
+                >
+                    Place Order →
+                </button>
+
+            </div>
+
+
+            <div class="checkout-summary">
+
+                <h3>
+                    Price Details
+                </h3>
+
+                <div id="summaryItems"></div>
+
+                <hr>
+
+                <div class="summary-row">
+
+                    <span>Subtotal</span>
+
+                    <b id="summarySubtotal">
+                        ₹0
+                    </b>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Discount</span>
+
+                    <b
+                        class="green"
+                        id="summaryDiscount"
+                    >
+                        - ₹0
+                    </b>
+
+                </div>
+
+                <div class="total">
+
+                    <span>Total</span>
+
+                    <strong id="summaryTotal">
+                        ₹0
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUCCESS -->
+
+        <div
+            class="success-page hidden"
+            id="successPage"
+        >
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+            <h1>
+                Order Confirmed!
+            </h1>
+
+            <p>
+                Thank you for shopping with NEXORA.
+            </p>
+
+            <div class="order-card">
+
+                <div>
+                    Order ID
+                    <strong id="orderId"></strong>
+                </div>
+
+                <div>
+                    Expected Delivery
+                    <strong id="deliveryDate"></strong>
+                </div>
+
+            </div>
+
+
+            <div class="success-address">
+
+                <b>
+                    Delivery Address
+                </b>
+
+                <p id="successAddress"></p>
+
+            </div>
+
+
+            <button
+                class="blue-btn"
+                onclick="finishShopping()"
+            >
+                Continue Shopping
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= WISHLIST ================= -->
+
+<div
+    class="wishlist-modal"
+    id="wishlistModal"
+>
+
+    <div class="wishlist-box">
+
+        <button
+            class="close-wishlist"
+            onclick="closeWishlist()"
+        >
+            ×
+        </button>
+
+        <span class="small-title">
+            SAVED PRODUCTS
+        </span>
+
+        <h2>
+            My Wishlist
+        </h2>
+
+        <div id="wishlistItems"></div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TOAST ================= -->
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="logo">
+        <span>N</span> NEXORA
+    </div>
+
+    <p>
+        © 2026 NEXORA. Built with HTML, CSS & JavaScript.
+    </p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
